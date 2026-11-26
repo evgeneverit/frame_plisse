@@ -153,12 +153,10 @@ footer p{margin-top:8px;font-size:15px;max-width:320px;opacity:.8}
 .seg{display:inline-flex;background:var(--g-dark);border-radius:999px;padding:5px;margin-top:26px}
 .seg button{border:0;background:transparent;color:var(--sand);padding:12px 26px;border-radius:999px;font:600 15px var(--body);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--g-orange);color:#fff}
-.masonry{columns:3;column-gap:18px}
-.masonry img{display:block;width:100%;height:auto;border-radius:22px;margin-bottom:18px;cursor:zoom-in;break-inside:avoid}
 dialog{border:0;background:transparent;padding:0;margin:auto;max-width:92vw;max-height:92vh;overflow:visible}
 dialog::backdrop{background:rgba(16, 20, 19, 0.9)}
 dialog img{display:block;max-width:92vw;max-height:90vh;margin:auto;border-radius:16px;cursor:zoom-out}
-@media(max-width:960px){.toggle{grid-template-columns:1fr;gap:32px;margin-bottom:56px}.tg{max-width:400px}.masonry{columns:2}}
+@media(max-width:960px){.toggle{grid-template-columns:1fr;gap:32px;margin-bottom:56px}.tg{max-width:400px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tg img{transition:none}}
 .lb-btn{position:fixed;width:48px;height:48px;border:0;border-radius:50%;background:rgba(245,240,228,.92);color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
 .lb-btn:hover{background:#fff}
@@ -173,3 +171,31 @@ dialog img{display:block;max-width:92vw;max-height:90vh;margin:auto;border-radiu
 .play::after{content:"";position:absolute;left:29px;top:22px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
 dialog video{display:block;max-width:92vw;max-height:90vh;border-radius:16px}
 dialog img[hidden],dialog video[hidden]{display:none}
+
+.car{position:relative;max-width:100%;min-width:0}
+.carousel{
+  display:flex;gap:16px;
+  width:100%;max-width:100%;min-width:0;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scrollbar-width:none;
+  padding-bottom:4px;
+}
+.carousel::-webkit-scrollbar{display:none}
+.carousel img{
+  display:block;flex:0 0 auto;
+  height:300px;width:auto;max-width:none;
+  margin:0;border-radius:18px;
+  scroll-snap-align:start;cursor:zoom-in;
+}
+.vid{flex:0 0 auto;position:relative;scroll-snap-align:start}
+.vid img{height:300px}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border:0;border-radius:50%;background:rgba(245,240,228,.95);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(22,36,31,.25);transition:opacity .2s,background .2s}
+.car-btn:hover{background:#fff}
+.car-btn:disabled{opacity:0;pointer-events:none}
+.car-p{left:-12px}
+.car-n{right:-12px}
+@media(max-width:620px){
+  .carousel img,.vid img{height:260px}
+  .car-btn{display:none}
+}
